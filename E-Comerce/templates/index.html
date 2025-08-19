@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Products</h2>
+<ul>
+    {% for product in products %}
+    <li>
+        <a href="{{ url_for('product', product_id=product[0]) }}">{{ product[1] }}</a> - ${{ product[2] }}
+        <a href="{{ url_for('add_to_cart', product_id=product[0]) }}">Add to Cart</a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

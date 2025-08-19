@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Your Cart</h2>
+{% if products %}
+<form method="POST" action="{{ url_for('update_cart') }}">
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+        <th>Action</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>${{ product.price }}</td>
+        <td>
+            <input type="number" name="{{ product.id }}" value="{{ product.quantity }}" min="0">
+        </td>
+        <td>${{ product.total }}</td>
+        <td>
+            <a href="{{ url_for('remove_from_cart', product_id=product.id) }}">Remove</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<br>
+<button type="submit">Update Cart</button>
+</form>
+<h3>Total Price: ${{ total_price }}</h3>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}
